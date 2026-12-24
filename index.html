@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snowy 20th birthday</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1b4c;--ink:#fff;--card:#1f3d7d;--hi:#ffd23f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,sans-serif;text-align:center}
+main{max-width:460px;margin:auto;padding:24px 16px}
+h1{font:600 2.1rem/1.15 'Baloo 2',cursive;margin:8px 0}
+button,input,textarea{font:inherit;border-radius:12px;border:2px solid transparent;padding:12px;width:100%;margin:6px 0}
+input,textarea{background:var(--ink);color:#14265c}
+button{background:var(--hi);color:#14265c;font-weight:600;cursor:pointer}
+button:focus-visible{outline:3px solid #fff}
+.row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.row button{width:auto;padding:8px 12px;background:var(--card);color:var(--ink)}
+.row button[aria-pressed=true]{border-color:var(--hi)}
+.row .sw{width:36px;height:36px;border-radius:50%}
+.belt{overflow:hidden;border-bottom:14px solid #8b7bc4;border-radius:6px;margin:16px 0;min-height:150px}
+.track{display:flex;align-items:flex-end;width:max-content;min-width:100%;justify-content:center;min-height:136px}
+.track.move{animation:go var(--t) linear infinite}
+.track:hover{animation-play-state:paused}
+@keyframes go{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.track.move{animation:none}.belt{overflow-x:auto}}
+.slot{background:none;width:auto;padding:14px 12px 0;margin:0;color:var(--ink);font-size:.75rem}
+.box{display:block;width:var(--w);height:var(--w);margin:14px auto 0;position:relative;border-radius:6px;background:var(--pat,none),var(--c)}
+.box:before{content:"";position:absolute;left:-5%;width:110%;top:-6px;height:22%;background:var(--c);filter:brightness(1.18);border-radius:4px}
+.box:after{content:"";position:absolute;left:42%;width:16%;top:-6px;bottom:0;background:var(--hi)}
+.box i{position:absolute;top:-18px;left:30%;width:40%;height:12px;border:4px solid var(--hi);border-radius:50%}
+dialog{background:var(--card);color:var(--ink);border:0;border-radius:18px;width:min(92vw,420px);text-align:center}
+dialog p{white-space:pre-wrap;overflow-wrap:anywhere}
+body{min-height:100vh;overflow-x:hidden;background:linear-gradient(#0d1b4c,#2d5da8 60%,#9fd0f5) fixed}
+main{position:relative}
+h1{font-size:2.3rem;text-shadow:0 0 18px #9fd8ff,0 3px 0 #1b3a7a;animation:pop .8s cubic-bezier(.3,1.8,.5,1)}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+button{background:#e63963;color:#fff;border-radius:99px;box-shadow:0 4px 0 #9c1c3f;transition:transform .15s}
+button:active{transform:scale(.95)}
+input,textarea{background:#fff}
+.row button,.slot,dialog button.sw{box-shadow:none}
+.row button[aria-pressed=true]{border-color:var(--hi);border-width:3px}
+dialog{border:3px solid #bfe6ff;animation:pop .4s}
+#scene{position:relative;height:340px;max-width:460px;margin:12px auto 0}
+.ground{position:absolute;left:4%;width:92%;top:208px;height:116px;border-radius:50%;background:radial-gradient(#fff 55%,#cfe8ff);box-shadow:0 14px 0 #8fbce8,0 0 40px #bfe6ff}
+#man{position:absolute;left:50%;top:22px;width:200px;margin-left:-100px;z-index:50;background:none;box-shadow:none;padding:0;border:0}
+#man svg{display:block;width:100%;transform-origin:50% 100%;animation:sway 3s ease-in-out infinite alternate}
+#man.jump svg{animation:jump .8s}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes jump{30%{transform:translateY(-34px) scale(.95,1.07)}60%{transform:scale(1.08,.9)}}
+.arm{transform-origin:145px 148px;animation:wave 1s ease-in-out infinite alternate}
+@keyframes wave{to{transform:rotate(-22deg)}}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+@keyframes blink{46%,50%{transform:scaleY(.1)}}
+#say{position:absolute;top:0;left:50%;translate:-50%;z-index:200;background:#fff;color:#1b3a7a;border-radius:99px;padding:4px 14px;font-weight:700;white-space:nowrap}
+.slot{position:absolute;padding:0;transform-origin:50% 100%;white-space:nowrap;color:#1b3a7a;font-weight:700}
+.num{position:absolute;top:30px;width:48px;height:60px;border-radius:50%;background:#ffd23f;color:#1b3a7a;font:800 2rem/60px 'Baloo 2';animation:bob 3s ease-in-out infinite alternate}
+.num:after{content:"";position:absolute;top:100%;left:50%;height:55px;border-left:2px solid #fff9}
+@keyframes bob{to{translate:0 -16px}}
+.lights{position:fixed;inset:0 0 auto;height:12px;z-index:100;background:radial-gradient(circle,#ffd23f 4px,#ff9d0055 6px,#0000 8px) 0 0/30px 12px;animation:tw 1s steps(2) infinite}
+@keyframes tw{50%{filter:hue-rotate(150deg)}}
+.fx{position:fixed;top:-20px;z-index:300;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(30px,108vh) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.fx{display:none}}
+</style>
+</head>
+<body>
+<div class="lights"></div>
+<div id="scene"><div class="ground"></div><span class="num" style="left:6%">2</span><span class="num" style="right:6%;animation-delay:-1.5s">0</span>
+<div id="say">Tap me! ☃️</div><button id="man" aria-label="Snowman"><svg viewBox="0 0 200 250" aria-hidden="true">
+<g stroke="#7a4a2b" stroke-width="6" stroke-linecap="round" fill="none"><path d="M58 148 20 122m12 8-2-16"/><path class="arm" d="M145 148l38-28m-12 9 1-18"/></g>
+<g fill="#fff" stroke="#bcdcf5" stroke-width="3"><circle cx="100" cy="190" r="56"/><circle cx="100" cy="88" r="44"/><ellipse cx="100" cy="143" rx="48" ry="34"/></g>
+<path d="M62 118q38 22 76 0l4 14q-42 22-84 0zM122 132l18 46-18 4-10-44z" fill="#e63963"/>
+<g fill="#14265c"><circle class="eye" cx="84" cy="80" r="6"/><circle class="eye" cx="116" cy="80" r="6"/><circle cx="100" cy="155" r="5"/><circle cx="100" cy="190" r="5"/></g>
+<path d="M76 101q24 26 48 0" stroke="#14265c" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M99 88l36 8-36 7z" fill="#ff8c2b"/>
+<g fill="#ff9db5" opacity=".7"><circle cx="70" cy="96" r="8"/><circle cx="132" cy="92" r="7"/></g>
+<path d="M68 53 100 2l32 51q-32-12-64 0z" fill="#7b4bd7"/><circle cx="100" cy="6" r="7" fill="#ffd23f"/>
+<text x="100" y="40" text-anchor="middle" font-size="22" font-weight="800" fill="#ffd23f">20</text></svg></button><div id="track"></div></div>
+<main id="app">Loading…</main>
+<dialog id="dlg"></dialog>
+<script type="module">
+// 1. PASTE YOUR FIREBASE CONFIG HERE
+const config = { apiKey:"PASTE", authDomain:"PASTE", projectId:"PASTE", appId:"PASTE" };
+
+const V="https://www.gstatic.com/firebasejs/10.12.2/firebase-";
+const app=document.getElementById("app"), dlg=document.getElementById("dlg");
+const SIZES=[52,72,94], NAMES=["Small","Medium","Big"];
+const COLORS=["#d64550","#2a9d8f","#3a6ea5","#e76f9b","#7b4bb7","#e9873a","#222831"];
+const PATS={Plain:"none",
+ Stripes:"repeating-linear-gradient(45deg,#fff5 0 6px,#0000 6px 14px)",
+ Dots:"radial-gradient(#fff9 25%,#0000 28%) 0 0/16px 16px",
+ Checks:"conic-gradient(#fff4 25%,#0000 0 50%,#fff4 0 75%,#0000 0) 0 0/20px 20px",
+ Velvet:"radial-gradient(circle at 30% 25%,#fff6,#0006)"};
+const PN=Object.keys(PATS);
+const box=g=>`<span class="box" style="--w:${SIZES[g.s]||72}px;--c:${COLORS[g.c]||COLORS[0]};--pat:${PATS[PN[g.p]]||"none"}"><i></i></span>`;
+const esc=t=>String(t).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
+const fail=e=>alert("That didn't work: "+(e.code||e.message));
+
+const scene=document.getElementById("scene"), track=document.getElementById("track");
+let turn=0, held=0;
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function ring(list,uid){
+ track.innerHTML=list.map(([k,g])=>`<button class="slot" data-id="${esc(k)}">${box(g)}${uid&&g.by===uid?"Yours":""}</button>`).join("");
+ place();
+}
+function place(){
+ const els=[...track.children], W=scene.clientWidth;
+ els.forEach((el,i)=>{
+  const a=turn+i*2*Math.PI/els.length, d=(Math.sin(a)+1)/2;
+  el.style.left=W/2+Math.cos(a)*W*.39-el.offsetWidth/2+"px";
+  el.style.top=218+d*96-el.offsetHeight+"px";
+  el.style.transform=`scale(${.5+d*.3})`; el.style.zIndex=d>.5?60+Math.round(d*30):10+Math.round(d*30);
+ });
+}
+(function spin(){ if(!calm&&Date.now()>held){turn+=.004;place()} requestAnimationFrame(spin) })();
+track.onpointerdown=()=>held=Date.now()+2000;
+function party(){for(let i=0;i<60;i++)drop(["🎉","✨","❄️","🎁","20"][i%5],2+Math.random()*2,Math.random())}
+function drop(t,sec,delay){const e=document.createElement("span");e.className="fx";e.textContent=t;
+ e.style.cssText=`left:${Math.random()*100}vw;font-size:${10+Math.random()*14}px;animation-duration:${sec}s;animation-delay:${delay}s`;
+ e.onanimationend=()=>e.remove();document.body.append(e)}
+setInterval(()=>{if(!document.hidden)drop("❄",6+Math.random()*5,0)},300);
+const LINES=["Happy 20th! 🎂","Hehe, that tickles!","No peeking at gifts!","Brrr… hug me?"];
+let n=0;
+man.onclick=()=>{say.textContent=LINES[n++%LINES.length];man.classList.remove("jump");void man.offsetWidth;man.classList.add("jump")};
+ring([0,1,2,3,4,5].map(i=>["demo"+i,{s:i%3,c:i,p:i%5}]));
+
+async function start(){
+ if(config.apiKey==="PASTE"){app.textContent="Setup needed: paste your Firebase config into index.html.";return}
+ const {initializeApp}=await import(V+"app.js");
+ const A=await import(V+"auth.js"), F=await import(V+"firestore.js");
+ const fb=initializeApp(config), auth=A.getAuth(fb), db=F.getFirestore(fb);
+ await auth.authStateReady();
+ const google=()=>A.signInWithPopup(auth,new A.GoogleAuthProvider());
+ const id=new URLSearchParams(location.search).get("t");
+
+ if(!id){
+  app.innerHTML=`<h1>☃️ I’m turning 20! Wrap me a gift</h1><p>Make your link, share it, and open the gifts on your birthday.</p>
+  <input id="nm" placeholder="Your name" maxlength="40"><label>Next birthday<input id="dt" type="date"></label>
+  <button id="mk">Sign in with Google and make my link</button>`;
+  mk.onclick=async()=>{
+   if(!nm.value.trim()||!dt.value) return alert("Add your name and birthday date.");
+   try{
+    const {user}=await google();
+    const ref=await F.addDoc(F.collection(db,"trees"),{owner:user.uid,name:nm.value.trim(),date:F.Timestamp.fromDate(new Date(dt.value+"T00:00"))});
+    location.search="?t="+ref.id;
+   }catch(e){fail(e)}
+  };
+  return;
+ }
+
+ if(!auth.currentUser) await A.signInAnonymously(auth);
+ const uid=auth.currentUser.uid;
+ const snap=await F.getDoc(F.doc(db,"trees",id));
+ if(!snap.exists()){app.textContent="This link doesn't exist. Ask for it again.";return}
+ const tree=snap.data(), mine=tree.owner===uid, open=Date.now()>=tree.date.toMillis();
+ const when=tree.date.toDate().toLocaleDateString(undefined,{day:"numeric",month:"long"});
+ app.innerHTML=`<h1>🎉 ${mine?"Your party table":esc(tree.name)+" turns 20!"}</h1>
+ <p>${mine?(open?"Happy birthday! Tap a box to open it.":"Messages unlock on "+when+"."):"Wrap a gift with a message. It stays sealed until "+when+"."}</p>
+ <div id="hole"></div><p id="count"></p>
+ ${mine?'<button id="share">Copy my link</button>':'<button id="add">Wrap a gift</button><p>Tap your own box to change it.</p><button id="own">I’m the birthday person</button>'}`;
+
+ hole.replaceWith(scene);
+ let gifts={};
+ F.onSnapshot(F.collection(db,"trees",id,"gifts"),qs=>{
+  gifts={}; qs.forEach(d=>gifts[d.id]=d.data());
+  const list=Object.entries(gifts);
+  ring(list,uid);
+  count.textContent=list.length?`${list.length} gift${list.length>1?"s":""} on the table`:"The table is empty.";
+ },fail);
+
+ const sec=k=>F.doc(db,"trees",id,"secrets",k);
+ const show=h=>{dlg.innerHTML=h+'<button id="x">Close</button>';x.onclick=()=>dlg.close();dlg.showModal()};
+
+ async function editor(key){
+  const g={...(gifts[key]||{s:1,c:0,p:0})};
+  let old={from:"",msg:""};
+  if(key) old=(await F.getDoc(sec(key))).data()||old;
+  const opts=(k,items)=>`<div class="row" data-k="${k}">${items.map((h,i)=>`<button data-i="${i}" ${h}</button>`).join("")}</div>`;
+  show(`<div id="pv"></div>
+  ${opts("s",NAMES.map(n=>">"+n))}
+  ${opts("c",COLORS.map((c,i)=>`class="sw" style="background:${c}" aria-label="Colour ${i+1}">`))}
+  ${opts("p",PN.map(n=>">"+n))}
+  <input id="from" placeholder="Your name (optional)" maxlength="40" value="${esc(old.from)}">
+  <textarea id="msg" rows="4" maxlength="1000" placeholder="Your birthday message">${esc(old.msg)}</textarea>
+  <button id="save">${key?"Save changes":"Put it on the table"}</button>`);
+  const paint=()=>{pv.innerHTML=box(g);dlg.querySelectorAll(".row").forEach(r=>[...r.children].forEach((b,i)=>b.setAttribute("aria-pressed",g[r.dataset.k]===i)))};
+  dlg.querySelectorAll(".row button").forEach(b=>b.onclick=()=>{g[b.parentNode.dataset.k]=+b.dataset.i;paint()});
+  paint();
+  save.onclick=async()=>{
+   if(!msg.value.trim()) return alert("Write a message first.");
+   save.disabled=true;
+   const k=key||F.doc(F.collection(db,"trees",id,"gifts")).id, w=F.writeBatch(db);
+   w.set(F.doc(db,"trees",id,"gifts",k),{by:uid,s:g.s,c:g.c,p:g.p});
+   w.set(sec(k),{by:uid,from:from.value.trim(),msg:msg.value.trim()});
+   try{await w.commit();dlg.close();party()}catch(e){save.disabled=false;fail(e)}
+  };
+ }
+
+ track.onclick=async e=>{
+  const k=e.target.closest("[data-id]")?.dataset.id; if(!k)return;
+  try{
+   if(mine){
+    if(!open) return show(`<p>No peeking. This one opens on ${when}.</p>`);
+    const m=(await F.getDoc(sec(k))).data();party();
+    show(`${box(gifts[k])}<p>${esc(m.msg)}</p><p>From ${esc(m.from||"a secret friend")}</p>`);
+   } else if(gifts[k].by===uid) await editor(k);
+   else show("<p>This gift is for the birthday person only.</p>");
+  }catch(e){fail(e)}
+ };
+ if(mine) share.onclick=()=>navigator.clipboard.writeText(location.href).then(()=>share.textContent="Link copied");
+ else{
+  add.onclick=()=>editor().catch(fail);
+  own.onclick=()=>google().then(()=>location.reload()).catch(fail);
+ }
+}
+start().catch(e=>app.textContent="Couldn't load: "+(e.code||e.message));
+</script>
+</body>
+</html>
